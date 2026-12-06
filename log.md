@@ -1,0 +1,53 @@
+Salut, hier sammel ich alle meine ToDos und meinen aktuellen Fortschritt wie halt ein Logbuch. 
+
+01/12/2026
+Ich habe Bash angefangen zu lernen! Es war ziemlich hart, muss ich aber sagen. Erst diese einrichtung, dann laggte auch noch Hackatime, ach man. Aber jetzt funktioniert alles, hoffentlich auch noch morgen XD. Ich habe heute im grundlegenden einen Client gebaut, der über die Wikipedia API daten anfragt und verarbeitet. (Das braucht keine Keys oder so, viel anfängerfreundlicher als Google oder so)
+
+ToDos:
+Ich muss Schleifen einbauen und eine neue Grundordnung erschaffen, damit ich immer was neues suchen kann und auch einfach mitten drin das programm beenden.
+
+KI-Use:
+Ich wusste nicht, woher ich diese ganzen parameter bekomme (für das API curl), weil die dokumentation dafür nen ziemlich hohen einstieg hat, also hab ich Claude gefragt, ob es mir sowas wie list, query, prop und so erklärt. grad bei formatversion war ich verwirrt und bei pipelines, aber jetzt verstehe ich beides.
+
+Wichtig für die readme:
+Du brauchst jq (auf ubuntu sudo apt install jq), um das programm laufen zu lassen. 
+
+02/12/2026
+Eigentlich ist es schon der 03/12/2026, da ich in die Nacht reingearbeitet habe, aber egal, wen interessiert das schon. Ich habe einen commandHandler eingeführt, der nach commands (Wörtern mit / am Anfang) scannt. Ich habe dann den ersten Befehl /back eingebaut, der einen Prozess zurück geht. ich hab auch nen easter egg eingebaut, das aufpoppt, wenn du versuchst, im Hauptmenü /back auszuführen. Als ich dann alles überprüft und getestet habe, ist mir aufgefallen, dass bei meiner Y/n abfrage bei /back sich dann zwei read befehle stacken. Ich hätte auch nicht einfach das read zu input umbennenen können, da das noch bei Y für die ausgabe des texts gebraucht wird. Ich weiß nicht ob das geht, aber das erste read terminieren geht glaube auch ned. Also hab ich ne funktion gebaut, die der commandHandler ist, aber mit der special fähigkeit, dass du das betroffene read spezifizierst und der handler damit anstatt mit input arbeitet. somit kein read stacking mehr, da dieser spezielle handler keins verbaut hat! vielleicht kann man das optimieren, aber aktuell ist es so, ich möchte jetzt auch nicht mehr weiter darüber überlegen, es funktioniert erstmal, und ich möchte nicht mit nem Bug im Hinterkopf einschlafen.
+
+ToDos:
+Gucken, ob ich die Handler optimieren kann
+Gucken, ob ich die Grundordnung optimieren kann
+OPTIMIEREN
+Das alles mal eintabben, man erkennt ja voller !Tabs (verneinung von Tabs, also keine Tabs) nicht mal eine einzelne Schleife!
+
+KI-Use:
+Wie immer hab ich KI gefragt, wie ich bestimmte Sachen umsetze, wie zum Beispiel den case Befehl, der beide Handler steuert und auch deren return-werte. Ich fands auch interessant, dass bash nicht wie im klassischen Sinne int/float/String hat sondern einfach nur eine Variable, nicht mal Booleans, die sind hier 0 und 1! Wie immer hab ich keine KI zum code generieren genutzt, weil ich das heute im Slack channel #bashed gelesen hatte, alles nur erklären von Funktionen und commands, bin doch noch neu bei bashed und KI ist mein bestes schnellstes anpassbarstes Nachschlagewerk.
+
+03/12/2026
+Heute hab ich viel geupdatet und viel zerschossen, wie mans halt macht. Eine neue Sache, zehn neue Fehler. Aber das ist halt der Job auf den ich mich auch eingestellt habe. Ich habe die Schleifen verbessert und dann erfahren, dass man break 2 nutzen kann und sie wieder resettet. Ich habe mit awk Die Ansicht von der Wikipedia Page und mit jq das check up optisch verbessert. Dabei ist mir aufgefallen, dass jq, awk und das normale bash sich wirklich nichts teilen. jq mit ' ist sehr robust, hat aber kein colorcoding mehr. jq mit " zerfällt dir instant. Wenn du in jq beim code nen umbruch machst, kommt der auch in die Visualisierung!? jq kompliliert erst, wenn es gebraucht wird, sodass ich nie am anfang weiß, ob es läuft. jq nutzt bei der Zuteilung von variablen kein = sondern einfach nicht und auch ' statt " und unterstützt kein Colorcoding mitten im Code, sodass du --arg nutzen musst. Ein wirkliches Trauma XD. Und dann noch awk, hier diesmal colorcoding unterstützt, aber " und kein $ und die Filteroptionen werden wie Assembly aufgeschrieben, sodass du später nichts mehr erkennst, oder weißt du jetzt sofort, was versammt nochmal match($0, /^(=+)/) bedeutet? Ich glaube nicht. Selbst Claude war zu dumm dafür, also musste ich dieses Scheiß awk 1,5h lang bauen. Wenigstens kann ich es als pipeline sofort nutzen...
+
+ToDos:
+awk und jq Zeilen optimieren (Stichwort Colorcoding vereinheitlichen)
+Menüansicht upgraden
+Texte verbessern und Wikipageansicht upgraden
+
+KI-Use:
+Die war in der mitte ziemlich hoch, weil keiner so richtig dieses Colorcoding und Textmanipulieren verstand. Ich hatte am Anfang copy pasted, hatte aber schlechte Moral und habs dann doch selber gemacht. Wie immer hab ich KI aber über die parameter befragt, grade bei awk und seiner komischen auswahlbezeichnung. Nächstes mal möchte ich aber weniger KI nutzen, das war heute schon lowkey zu viel.
+
+04/12/2026
+Ich hab mit jq die Menüansicht geupgraded, aber das suchen ist trotzdem noch doof, das muss ich noch fixen. Aktuell muss ich immer noch den kompletten richtigen Namen vom Artikel eingeben. Ich habe /random eingebaut, es gibt dir dann nen random Artikel. Ich habe die Artikel mit less geupgraded, nun kann ich viel mehr machen z.B. mit / in dem Artikel suchen oder mit Leerzeichen eine Seite weitergehen. Ich habe auch bemerkt, dass Tabellen nicht angezeigt werden wie auch Bilder. Ich habe /help actually nützlich gemacht und /lang "Language" eingebaut, damit kann ich Sprachen wechseln.
+
+ToDos:
+Bilder und Tabellen anzeigbar machen
+Schleifenordnung verbessern (Stichwort goto)
+/lang Sicherheitsupgrade (keine nichtexistenten Sprachen)
+Menüsuche upgraden
+
+KI-Use: 
+Nicht wirklich viel, meine Claude organisation wurde disabled :/
+
+05/12/2026
+Ich habe versucht, tabellen zu implementieren.
+
+ToDo: Farben Bündeln!
