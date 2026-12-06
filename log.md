@@ -51,3 +51,12 @@ Nicht wirklich viel, meine Claude organisation wurde disabled :/
 Ich habe versucht, tabellen zu implementieren.
 
 ToDo: Farben Bündeln!
+
+06/12/2026
+Tschuldige, Wochenende war ziemlich vollgepackt mit Kram, und wer kann sich schon bei einer Runde James Bond - keine Zeit zu sterben noch konzentrieren XD. Ich habe das bündeln der Farben versucht, es ging aber nicht, wahrscheinlich wegen der verschiedenen Formen der Farbabfrage bei jq und awk, ich muss das mal optimieren oder genauergesagt vereinheitlichen. Ich habe mein Windows redesigned und einfach das freeCodeCamp theme in vscode installiert (das ist offiziell!). Ich habe auch mal shellcheck installiert und erstmal crashout gekriegt, weil dieser Leleck nicht meine Dateien gefetched ansehen möchte, sondern nur einzeln, hab erstmal ignore Befehle dahin getan. Ich habe gaaannz viel Kram in Funktionen gebündelt, die werden dann auch mal separiert. Achso, ICH HABE GIT EINGERICHTET!!!!! Es war nicht mal soo schwer, nur am Anfang sehr kraftraubend, weil Gemini mir nicht erklären wollte, welche dieser Tasten Commit, Pull, Push, Remote, etc ich drücken sollte. Aber jetzt ist alles connected und ziemlich stabilo.
+
+ToDos:
+mehr Kram bündeln und die Funktionen in andere .sh separieren.
+
+KI-Use:
+Der Klassiker, hab nichts copy pasted. Hab mir sogar beim shellcheck problem die Sachen im wiki durchgelesen, ich kann noch Recherche betreiben! Darauf bin ich ziemlich stolz!
