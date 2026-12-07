@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 
 searchCheck(){
+    clear
     # shellcheck disable=SC2154
-    echo "You tried to visit the article with the title \"$title\". Here's the outcome:"
+    echo -e "You tried to visit \"$title\":\n"
     # shellcheck disable=SC2154
     curl -s -G "https://${lang}.wikipedia.org/w/api.php" \
         --data-urlencode "action=query" \

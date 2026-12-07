@@ -52,6 +52,7 @@ while true; do
 
                 if [[ "$input" == "Y" || "$input" == "y" ]]; then
                     getWikiPage
+                    clear
                     echo "Do you want to search after another thing? (Y/n)"
                     handleCommands
                     case $? in
@@ -60,6 +61,7 @@ while true; do
                     esac
 
                     if [[ "$input" == "Y" || "$input" == "y" ]]; then
+                        clear
                         break 2
 
                     elif [[ "$input" == "N" || "$input" == "n" ]]; then

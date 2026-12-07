@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 
 searchList(){
+    clear
     # shellcheck disable=SC2154
-    echo "You tried to search about \"$search\". Here's the outcome:"
+    echo -e "You searched about \"$search\":\n"
     # shellcheck disable=SC2154
     curl -s -G "https://${lang}.wikipedia.org/w/api.php" \
         --data-urlencode "action=query" \

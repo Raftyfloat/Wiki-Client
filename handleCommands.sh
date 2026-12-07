@@ -5,14 +5,18 @@ handleCommands(){
     read -r input
     if [[ "$input" == /* ]]; then
         case "$input" in 
-        
+
             "/help")
-            echo -e "Welcome at the /help HQ! Here are some useful commands:\n\033[1;34m/help:\033[0m Get help with the commands.\n\033[1;34m/back:\033[0m Revert one process.\n\033[1;34m/exit:\033[0m Exit Custoom Cliente.\n\033[1;34m/lang language:\033[0m Change the language.\n\033[1;34m/random:\033[0m Get a random wikipedia page.\n"
+            clear
+            echo -e "Welcome at the /help HQ! Here are some useful commands:\n\033[1;34m/help:\033[0m Get help with the commands.\n\033[1;34m/back:\033[0m Revert one process.\n\033[1;34m/exit:\033[0m Exit Custoom Cliente.\n\033[1;34m/lang language:\033[0m Change the language.\n\033[1;34m/random:\033[0m Get a random wikipedia page.\n\nPress enter to continue"
+            # shellcheck disable=SC2034
+            read -r dummy
             return 2
             ;;
 
             "/back")
             echo "Reverting one process..."
+            clear
             return 1
             ;;
 
@@ -22,8 +26,11 @@ handleCommands(){
             ;;
 
             "/lang"*)
+            clear
             lang="${input#/lang }"
-            echo "Language set to: $lang."
+            echo -e "Language set to: $lang.\nPress Enter to continue"
+            # shellcheck disable=SC2034
+            read -r dummy
             return 2
             ;;
 
