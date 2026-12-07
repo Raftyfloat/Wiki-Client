@@ -43,6 +43,7 @@ handleCommands(){
                 --data-urlencode "rnnamespace=0" \
             | jq -r '.query.random[0].title')
             getWikiPage
+            clear
             return 2
             ;;
 

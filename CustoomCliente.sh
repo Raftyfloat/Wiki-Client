@@ -12,8 +12,10 @@ source "$(dirname "$0")/handleCommands.sh"
 source "$(dirname "$0")/getWikiPage.sh"
 source "$(dirname "$0")/searchList.sh"
 source "$(dirname "$0")/searchCheck.sh"
+source "$(dirname "$0")/askYesNo.sh"
 
 while true; do
+    askYesNo
     echo -e "Hi!\nI am Elias Rochel aka. Raftyfloat!\nThank you for using my special program \"Custoom Cliente\"!"
     echo "Just follow the instructions, to get help, just type \"/help\" instead of your search."
 
