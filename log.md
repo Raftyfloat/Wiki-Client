@@ -61,3 +61,12 @@ nen README.md machen
 
 KI-Use:
 Der Klassiker, hab nichts copy pasted. Hab mir sogar beim shellcheck problem die Sachen im wiki durchgelesen, ich kann noch Recherche betreiben! Darauf bin ich ziemlich stolz!
+
+07/12/2026
+Ich habe alles gebündelt. Ich habe das yes/no menü überarbeitet mit einer version, wo man mit pfeiltasten navigiert, viel besser für welche, die es intuitiver möchten. Ich habe auch das Problem gefixt, wo ich alle commands mit return 2 automatisch gesucht habe, weil sofort danach $search oder $titel neu beschrieben wurden und diesmal dann halt mit /help oder /lang. Ich habe auch nen Dummy eingebaut, damit ich help und lang cleared anzeigen konnte, ohne dass danach das andere clear sofort die Nachricht entfernt. Jetzt muss man Enter drücken, um weiterzukommen.
+
+ToDos: 
+einfach alle issues auf GitHub abarbeiten, mir fällt grad nichts spezifisches ein.
+
+KI-Use:
+Ich hab mir die Escape-Codes ausgegeben.
