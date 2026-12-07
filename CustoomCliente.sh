@@ -15,7 +15,6 @@ source "$(dirname "$0")/searchCheck.sh"
 source "$(dirname "$0")/askYesNo.sh"
 
 while true; do
-    askYesNo
     echo -e "Hi!\nI am Elias Rochel aka. Raftyfloat!\nThank you for using my special program \"Custoom Cliente\"!"
     echo "Just follow the instructions, to get help, just type \"/help\" instead of your search."
 
@@ -45,35 +44,27 @@ while true; do
             searchCheck
 
             while true; do
-                echo "Is that the article you want to visit? (Y/n)"
-                handleCommands
-                case $? in
-                    1) break ;;
-                    2) continue ;;
-                esac
+                echo "Is that the article you want to visit?"
+                askYesNo
 
-                if [[ "$input" == "Y" || "$input" == "y" ]]; then
+                if [[ "$input" == "Y" ]]; then
                     getWikiPage
                     clear
-                    echo "Do you want to search after another thing? (Y/n)"
-                    handleCommands
-                    case $? in
-                        1) break ;;
-                        2) continue ;;
-                    esac
+                    echo "Do you want to search after another thing?"
+                    askYesNo
 
-                    if [[ "$input" == "Y" || "$input" == "y" ]]; then
+                    if [[ "$input" == "Y" ]]; then
                         clear
                         break 2
 
-                    elif [[ "$input" == "N" || "$input" == "n" ]]; then
+                    elif [[ "$input" == "n" ]]; then
                         exit 0
 
                     else
                         continue
                     fi
     
-                elif [[ "$input" == "N" || "$input" == "n" ]]; then
+                elif [[ "$input" == "n" ]]; then
                     echo "Okay, redirecting to title overview..."
                     break
 
