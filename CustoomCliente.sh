@@ -37,6 +37,7 @@ while true; do
                 1) break ;;
                 2) continue ;;
             esac
+            
             # shellcheck disable=SC2034
             title=$input
             searchCheck
@@ -49,7 +50,6 @@ while true; do
                     2) continue ;;
                 esac
 
-                # shellcheck disable=SC2154
                 if [[ "$input" == "Y" || "$input" == "y" ]]; then
                     getWikiPage
                     echo "Do you want to search after another thing? (Y/n)"
