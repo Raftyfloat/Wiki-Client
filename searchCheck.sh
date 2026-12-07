@@ -2,7 +2,6 @@
 
 searchCheck(){
     # shellcheck disable=SC2154
-    title=$input
 echo "You tried to visit the article with the title \"$title\". Here's the outcome:"
 # shellcheck disable=SC2154
 curl -s -G "https://${lang}.wikipedia.org/w/api.php" \

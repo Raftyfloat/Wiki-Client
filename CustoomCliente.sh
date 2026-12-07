@@ -7,7 +7,7 @@
 # shellcheck source=searchCheck.sh
 
 # shellcheck disable=SC1091
-source "$(dirname "$0")/config.sh"
+source "$(dirname "$0")/variables.sh"
 source "$(dirname "$0")/handleCommands.sh"
 source "$(dirname "$0")/getWikiPage.sh"
 source "$(dirname "$0")/searchList.sh"
@@ -26,6 +26,9 @@ while true; do
             continue ;;
             2) continue ;;
         esac
+        # shellcheck disable=SC2154
+        # shellcheck disable=SC2034
+        search=$input
 
         while true; do
             searchList
@@ -34,43 +37,44 @@ while true; do
                 1) break ;;
                 2) continue ;;
             esac
+            # shellcheck disable=SC2034
+            title=$input
             searchCheck
 
             while true; do
                 echo "Is that the article you want to visit? (Y/n)"
-                read -r wantedToVisit
+                handleCommands
+                case $? in
+                    1) break ;;
+                    2) continue ;;
+                esac
 
-                if [[ "$wantedToVisit" == "Y" || "$wantedToVisit" == "y" ]]; then
+                # shellcheck disable=SC2154
+                if [[ "$input" == "Y" || "$input" == "y" ]]; then
                     getWikiPage
                     echo "Do you want to search after another thing? (Y/n)"
-                    read -r wantedToVisit
+                    handleCommands
+                    case $? in
+                        1) break ;;
+                        2) continue ;;
+                    esac
 
-                    if [[ "$wantedToVisit" == "Y" || "$wantedToVisit" == "y" ]]; then
+                    if [[ "$input" == "Y" || "$input" == "y" ]]; then
                         break 2
 
-                    elif [[ "$wantedToVisit" == "N" || "$wantedToVisit" == "n" ]]; then
+                    elif [[ "$input" == "N" || "$input" == "n" ]]; then
                         exit 0
 
                     else
-                        handleCommands "$wantedToVisit"
-                        case $? in
-                            1) break ;;
-                            0) continue ;;
-                            2) continue ;;
-                        esac
+                        continue
                     fi
     
-                elif [[ "$wantedToVisit" == "N" || "$wantedToVisit" == "n" ]]; then
+                elif [[ "$input" == "N" || "$input" == "n" ]]; then
                     echo "Okay, redirecting to title overview..."
                     break
-                    
+
                 else
-                    handleCommands "$wantedToVisit"
-                    case $? in
-                        1) break ;;
-                        0) continue ;;
-                        2) continue ;;
-                    esac
+                    continue
                 fi
             done
         done

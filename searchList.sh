@@ -2,7 +2,6 @@
 
 searchList(){
     # shellcheck disable=SC2154
-    search=$input
     echo "You tried to search about \"$search\". Here's the outcome:"
 # shellcheck disable=SC2154
 curl -s -G "https://${lang}.wikipedia.org/w/api.php" \

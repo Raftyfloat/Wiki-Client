@@ -1,11 +1,8 @@
 #!/usr/bin/env bash
 
 handleCommands(){
-    if [[ $# == 1 ]]; then
-    input=$1
-    else
+     
     read -r input
-    fi 
     if [[ "$input" == /* ]]; then
     case "$input" in 
         "/help")
