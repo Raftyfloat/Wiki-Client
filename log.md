@@ -57,6 +57,7 @@ Tschuldige, Wochenende war ziemlich vollgepackt mit Kram, und wer kann sich scho
 
 ToDos:
 mehr Kram bündeln und die Funktionen in andere .sh separieren.
+nen README.md machen
 
 KI-Use:
 Der Klassiker, hab nichts copy pasted. Hab mir sogar beim shellcheck problem die Sachen im wiki durchgelesen, ich kann noch Recherche betreiben! Darauf bin ich ziemlich stolz!

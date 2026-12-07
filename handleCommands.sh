@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+
+handleCommands(){
+    if [[ $# == 1 ]]; then
+    input=$1
+    else
+    read -r input
+    fi 
+    if [[ "$input" == /* ]]; then
+    case "$input" in 
+        "/help")
+        echo -e "Welcome at the /help HQ! Here are some useful commands:\n\033[1;34m/help:\033[0m Get help with the commands.\n\033[1;34m/back:\033[0m Revert one process.\n\033[1;34m/exit:\033[0m Exit Custoom Cliente.\n\033[1;34m/lang language:\033[0m Change the language.\n\033[1;34m/random:\033[0m Get a random wikipedia page.\n"
+        return 2
+        ;;
+        "/back")
+        echo "Reverting one process..."
+        return 1
+        ;;
+        "/exit")
+        echo "Exiting..."
+        exit 0
+        ;;
+        "/lang"*)
+        lang="${input#/lang }"
+        echo "Language set to: $lang."
+        return 2
+        ;;
+        "/random")
+        # shellcheck disable=SC2034
+        title=$(curl -s -G "https://${lang}.wikipedia.org/w/api.php" \
+        --data-urlencode "action=query" \
+        --data-urlencode "format=json" \
+        --data-urlencode "list=random" \
+        --data-urlencode "rnnamespace=0" \
+        | jq -r '.query.random[0].title')
+        getWikiPage
+        return 2
+        ;;
+        *)
+        return 0
+        ;;
+    esac
+    fi
+}
