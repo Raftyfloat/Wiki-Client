@@ -2,10 +2,16 @@
 
 # shellcheck source=handleCommands.sh
 # shellcheck source=config.sh
+# shellcheck source=getWikiPage.sh
+# shellcheck source=searchList.sh
+# shellcheck source=searchCheck.sh
+
 # shellcheck disable=SC1091
 source "$(dirname "$0")/config.sh"
 source "$(dirname "$0")/handleCommands.sh"
 source "$(dirname "$0")/getWikiPage.sh"
+source "$(dirname "$0")/searchList.sh"
+source "$(dirname "$0")/searchCheck.sh"
 
 #actual code
 while true; do
@@ -26,7 +32,7 @@ echo "What do you want to search?"
 
 while true; do
     searchList
-    handleCommands 
+    handleCommands
     case $? in
     1)
     break
