@@ -34,6 +34,9 @@ while true; do
 
         while true; do
             searchList
+            case $? in
+                1) break
+            esac
             handleCommands
             case $? in
                 1) break ;;
@@ -43,13 +46,18 @@ while true; do
             # shellcheck disable=SC2034
             title=$input
             searchCheck
-
+            case $? in
+                1) break
+            esac
             while true; do
                 echo "Is that the article you want to visit?"
                 askYesNo
 
                 if [[ "$input" == "Y" ]]; then
                     getWikiPage
+                    case $? in
+                        1) break 2
+                    esac
                     clear
                     echo "Do you want to search after another thing?"
                     askYesNo

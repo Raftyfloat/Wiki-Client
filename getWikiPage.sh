@@ -3,7 +3,7 @@
 getWikiPage(){
  {
     # shellcheck disable=SC2154
-    curlResponse=$(curl -f -s -S -G "https://${lang}.wikipedia.org/w/api.php" \
+    curlResponse=$(curl -f -s -G "https://${lang}.wikipedia.org/w/api.php" \
         --data-urlencode "action=query" \
         --data-urlencode "titles=$title" \
         --data-urlencode "format=json" \
@@ -12,7 +12,9 @@ getWikiPage(){
         --data-urlencode "formatversion=2" \
         --max-time 3 )
     checkCurlErrors $?
-
+        case $? in
+            1) return 1 ;;
+        esac
     echo "$curlResponse" \
     | jq -r '.query.pages[0].extract' \
     |awk '/^=+/{
