@@ -10,6 +10,7 @@ getWikiPage(){
         --data-urlencode "prop=extracts" \
         --data-urlencode "explaintext=1" \
         --data-urlencode "formatversion=2" \
+        --max-time 5 \
     | jq -r '.query.pages[0].extract' \
     |awk '/^=+/{
         match($0, /^(=+)/)

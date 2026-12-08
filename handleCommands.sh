@@ -41,6 +41,7 @@ handleCommands(){
                 --data-urlencode "format=json" \
                 --data-urlencode "list=random" \
                 --data-urlencode "rnnamespace=0" \
+                --max-time 5 \
             | jq -r '.query.random[0].title')
             getWikiPage
             clear

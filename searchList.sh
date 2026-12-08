@@ -10,6 +10,7 @@ searchList(){
         --data-urlencode "list=search" \
         --data-urlencode "srsearch=$search" \
         --data-urlencode "format=json" \
+        --max-time 5 \
     | jq -r \
         --arg blue $'\033[1;34m' \
         --arg reset $'\033[0m' \
