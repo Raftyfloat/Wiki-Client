@@ -70,3 +70,13 @@ einfach alle issues auf GitHub abarbeiten, mir fällt grad nichts spezifisches e
 
 KI-Use:
 Ich hab mir die Escape-Codes ausgegeben.
+
+08/12/2026
+Heute habe ich viel geschafft, ich habe einen connection checker gebaut, der die verbindung mit der Wikipedia API überprüft und bei Problemen dieses Problem in verständlicher Textform ausgibt. Dafür habe ich den Page-Output erstmal zwischengespeichert (falls was ankommt), dann den return code in meine neue Error Code funktion gesendet und den text ausgegeben. ich habe auch prevented, dass du etwas suchst, was garnicht existiert. Danach wollte ich die Liste polieren, am Anfang mit metadata, danach ohne, ist also jetzt erstmal ein Prototyp. Aber es funktioniert. Ich habe desweiteren dafür awk genutzt, diese große Scheiße, wirklich. Ich muss von awk umsteigen, das ist einfach nur schlecht. Genau wie jq. Ohne die beiden bräuchte ich DEFINITIV keine KI, aber die Docs über jq und awk sind auch sehr verstreut und sehr... wenig.
+
+KI-Use:
+ein neuer Parameter --max-time habe ich genutzt. das klassische "Hey gemini, mein verkackter awk code geht nicht, wo ist das problem? Ja, das Problem ist hier (da ist keins, Gemini ist 24/7 auf drogen)" drama hatte ich natürlich auch, das darf nie fehlen. Heute fand ich schon wieder, dass ich zu viel KI geused habe, hoffe das wird nach der migrierung besser...
+
+ToDos:
+Issues auf GitHub beheben
+searchList als stable OHNE JQ UND FAAAAAAHKING AAWWKK rausbringen
