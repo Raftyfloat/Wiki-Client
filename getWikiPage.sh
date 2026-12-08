@@ -3,14 +3,17 @@
 getWikiPage(){
  {
     # shellcheck disable=SC2154
-    curl -s -G "https://${lang}.wikipedia.org/w/api.php" \
+    curlResponse=$(curl -f -s -S -G "https://${lang}.wikipedia.org/w/api.php" \
         --data-urlencode "action=query" \
         --data-urlencode "titles=$title" \
         --data-urlencode "format=json" \
         --data-urlencode "prop=extracts" \
         --data-urlencode "explaintext=1" \
         --data-urlencode "formatversion=2" \
-        --max-time 5 \
+        --max-time 3 )
+    checkCurlErrors $?
+
+    echo "$curlResponse" \
     | jq -r '.query.pages[0].extract' \
     |awk '/^=+/{
         match($0, /^(=+)/)

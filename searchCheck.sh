@@ -5,12 +5,15 @@ searchCheck(){
     # shellcheck disable=SC2154
     echo -e "You tried to visit \"$title\":\n"
     # shellcheck disable=SC2154
-    curl -s -G "https://${lang}.wikipedia.org/w/api.php" \
+    curlResponse=$(curl -f -s -S -G "https://${lang}.wikipedia.org/w/api.php" \
         --data-urlencode "action=query" \
         --data-urlencode "prop=info" \
         --data-urlencode "titles=$title" \
         --data-urlencode "format=json" \
-        --max-time 5 \
+        --max-time 3 )
+    checkCurlErrors $?
+
+    echo "$curlResponse" \
     | jq -r \
         --arg blue $'\033[1;34m' \
         --arg reset $'\033[0m' \
