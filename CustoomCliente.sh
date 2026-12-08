@@ -37,14 +37,6 @@ while true; do
             case $? in
                 1) break
             esac
-            handleCommands
-            case $? in
-                1) break ;;
-                2) continue ;;
-            esac
-            
-            # shellcheck disable=SC2034
-            title=$input
             searchCheck
             case $? in
                 1) break
