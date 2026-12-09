@@ -2,6 +2,7 @@
 
 searchList(){
     local selectedRow="1"
+    local section="1"
     clear
     # shellcheck disable=SC2154
     echo -e "You searched about \"$search\":\n"
@@ -33,24 +34,23 @@ searchList(){
     echo -e "\033[?25l"
     echo -e "About what title would you like to know more?\nPress Enter to select\n"
     while true; do
-        # shellcheck disable=SC2034
-        echo "$curlResponse" \
-        | jq -r \
-        '.query.search[] 
-        |"\(.title)"' \
-        |awk -v selectedRow="$selectedRow" 'BEGIN {
-            section = 1
-        }{
-            if (selectedRow == section) {
-                print " > " "\033[1;34m" $0 "\033[0m" "\033[K"
-            } else {
-                print "   " $0 "\033[K"
-            }
-                section++
-                next
-            }{
-                print "   " $0 "\033[K"
-            }'
+        while [[ "$section" -le "$renderedRows" ]]; do
+            if [[ "$section" == "$selectedRow" ]]; then
+                echo "$curlResponse" \
+                | jq -r \
+                --arg section "$section" \
+                --arg blue $'\033[1;34m' \
+                --arg reset $'\033[0m' \
+                '" > " + "\($blue)" + .query.search[($section | tonumber-1)].title + "\($reset)"'
+            else
+            echo "$curlResponse" \
+            | jq -r \
+            --arg section "$section" \
+            '"   " + .query.search[($section | tonumber-1)].title'
+            fi
+            section=$((section + 1))
+        done
+        section="1"
 
         read -r -s -n1 input
 
