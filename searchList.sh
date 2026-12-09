@@ -30,42 +30,33 @@ searchList(){
     renderedRows=$(echo "$curlResponse" \
     | jq -r '.query.search
     | length')
+    readarray -t titles < <(
+    echo "$curlResponse" \
+    |jq -r '.query.search[].title'
+    )
 
+    echo -e "${titles[@]}"
     echo -e "\033[?25l"
     echo -e "About what title would you like to know more?\nPress Enter to select\n"
     while true; do
         while [[ "$section" -le "$renderedRows" ]]; do
             if [[ "$section" == "$selectedRow" ]]; then
-                echo "$curlResponse" \
-                | jq -r \
-                --arg section "$section" \
-                --arg blue $'\033[1;34m' \
-                --arg reset $'\033[0m' \
-                '" > " + "\($blue)" + .query.search[($section | tonumber-1)].title + "\($reset)"'
+                echo -e " > \033[1;34m${titles[$((section - 1))]}\033[0m\033[K"
             else
-            echo "$curlResponse" \
-            | jq -r \
-            --arg section "$section" \
-            '"   " + .query.search[($section | tonumber-1)].title'
+                echo -e "   ${titles[$((section - 1))]}"
             fi
             section=$((section + 1))
         done
         section="1"
 
-        read -r -s -n1 input
-
-        if [[ "$input" == $'\e' ]]; then
-            read -r -s -n2 input
-
-            if [[ "$input" == $'[A' && "$selectedRow" != "1" ]]; then
+        read -r -s -n3 input
+            if [[ "$input" == $'\e[A' && "$selectedRow" != "1" ]]; then
                 selectedRow=$((selectedRow - 1))
             fi
 
-            if [[ "$input" == $'[B' && "$selectedRow" != $((renderedRows)) ]]; then
+            if [[ "$input" == $'\e[B' && "$selectedRow" != $((renderedRows)) ]]; then
                 selectedRow=$((selectedRow + 1))
             fi
-        fi
-
         if [[ "$input" == "" ]]; then
             #output
             # shellcheck disable=SC2034
