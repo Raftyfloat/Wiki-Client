@@ -6,12 +6,12 @@ askYesNo(){
     while true; do
 
         if [[ "$selectedRow" == "0" ]]; then
-            echo -e "\033[1;34mYes\033[0m <"
-            echo "No   "
+            echo -e " > \033[1;34mYes\033[0m"
+            echo "   No"
     
         elif [[ "$selectedRow" == "1" ]]; then
-            echo "Yes  "
-            echo -e "\033[1;34mNo\033[0m  <"
+            echo "   Yes"
+            echo -e " > \033[1;34mNo\033[0m"
         fi
         echo -e "\nPress Enter to select"
         # shellcheck disable=SC2034

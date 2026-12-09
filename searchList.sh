@@ -26,6 +26,10 @@ searchList(){
         return 1
     esac
 
+    renderedRows=$(echo "$curlResponse" \
+    | jq -r '.query.search
+    | length')
+
     echo -e "\033[?25l"
     echo -e "About what title would you like to know more?\nPress Enter to select\n"
     while true; do
@@ -33,10 +37,10 @@ searchList(){
         echo "$curlResponse" \
         | jq -r \
         '.query.search[] 
-        |"Title: \(.title)"' \
+        |"\(.title)"' \
         |awk -v selectedRow="$selectedRow" 'BEGIN {
             section = 1
-        }/Title:/{
+        }{
             if (selectedRow == section) {
                 print " > " "\033[1;34m" $0 "\033[0m" "\033[K"
             } else {
@@ -57,7 +61,7 @@ searchList(){
                 selectedRow=$((selectedRow - 1))
             fi
 
-            if [[ "$input" == $'[B' && "$selectedRow" != "10" ]]; then
+            if [[ "$input" == $'[B' && "$selectedRow" != $((renderedRows)) ]]; then
                 selectedRow=$((selectedRow + 1))
             fi
         fi
@@ -68,7 +72,7 @@ searchList(){
             title=$(echo "$curlResponse" | jq -r --arg row "$selectedRow" '.query.search[($row | tonumber-1)].title')
             echo -e "\033[?25h"
             break
-        fi 
-        echo -e -n "\033[10A"
+        fi
+        echo -e -n "\033[${renderedRows}A"
     done
 }
