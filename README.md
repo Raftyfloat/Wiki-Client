@@ -1,3 +1,4 @@
+![Header](./CustoomCliente.png)
 # Wiki Client
 
 Please note that this README.md is not finished.
@@ -19,7 +20,6 @@ How do you install this Client, what libraries are needed?
 ```
 This is a code section
 ```
-### Any optional sections
 
 ## Usage
 How do you use Wiki Client? What are the commands?
@@ -29,6 +29,9 @@ This is a code section
 ## Contributing
 How can you contribute to this project?
 Find bugs
+
+## Contact
+How can you contact me?
 
 ## License
 License Template at the end of LICENSE
