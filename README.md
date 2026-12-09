@@ -14,12 +14,18 @@ more pictures
 - [This is a link](#Install)
 
 ## Install
+You need to have a bash environment and [jq](#jq) ready for use
 
-How do you install this Client, what libraries are needed?
+- Locate the CustoomCliente.sh file
+- Open your terminal or console
+- Navigate to CustoomCliente.sh using cd
+- Make the file executable for all users with `chmod -x CustoomCliente.sh`
+- Run the file with `./CustoomCliente`
 
-```
-This is a code section
-```
+### jq
+You need to have jq installed, it is a modifier like sed or awk, but specifically for JSON.
+
+[Install jq](https://jqlang.org/download/)
 
 ## Usage
 How do you use Wiki Client? What are the commands?
@@ -27,11 +33,10 @@ How do you use Wiki Client? What are the commands?
 This is a code section
 ```
 ## Contributing
-How can you contribute to this project?
-Find bugs
+I personally want to work on this project myself, cause it's my first time with bash and I want to prove myself. But you can help me with finding bugs in Custoom Cliente.
 
 ## Contact
-How can you contact me?
+You can contact me over elias.rochel@manos-dresden.lernsax.de, if you have any questions. I read my mails daily.
 
 ## License
 License Template at the end of LICENSE
