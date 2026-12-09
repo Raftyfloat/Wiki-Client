@@ -9,7 +9,7 @@ checkCurlErrors(){
         return 0
         ;;
         6)
-        echo -e "DNS server connection failed, please check your internet connection.\n"
+        echo -e "DNS server connection failed, please check your internet connection.\nYou also may have typed /lang \"language\" wrong.\n"
         return 1
         ;;
         7)
