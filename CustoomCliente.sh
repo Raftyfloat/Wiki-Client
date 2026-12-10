@@ -14,6 +14,7 @@ source "$(dirname "$0")/searchList.sh"
 source "$(dirname "$0")/searchCheck.sh"
 source "$(dirname "$0")/askYesNo.sh"
 source "$(dirname "$0")/checkCurlErrors.sh"
+source "$(dirname "$0")/menu.sh"
 
 while true; do
     echo -e "Hi!\nI am Elias Rochel aka. Raftyfloat!\nThank you for using my special program \"Custoom Cliente\"!"

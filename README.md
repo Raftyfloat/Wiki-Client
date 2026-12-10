@@ -1,7 +1,7 @@
 ![Header](./CustoomCliente.png)
 # Wiki Client
 
-Please note that this README.md is not finished.
+Please note that this README.md is in current development and thereby not finished.
 intro picture / header
 Banners
 
@@ -20,7 +20,7 @@ You need to have a bash environment and [jq](#jq) ready for use
 - Open your terminal or console
 - Navigate to CustoomCliente.sh using cd
 - Make the file executable for all users with `chmod -x CustoomCliente.sh`
-- Run the file with `./CustoomCliente`
+- Run the file with `./CustoomCliente.sh`
 
 ### jq
 You need to have jq installed, it is a modifier like sed or awk, but specifically for JSON.
@@ -29,9 +29,7 @@ You need to have jq installed, it is a modifier like sed or awk, but specificall
 
 ## Usage
 How do you use Wiki Client? What are the commands?
-```
-This is a code section
-```
+
 ## Contributing
 I personally want to work on this project myself, cause it's my first time with bash and I want to prove myself. But you can help me with finding bugs in Custoom Cliente.
 

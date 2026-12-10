@@ -80,3 +80,12 @@ ein neuer Parameter --max-time habe ich genutzt. das klassische "Hey gemini, mei
 ToDos:
 Issues auf GitHub beheben
 searchList als stable OHNE JQ UND FAAAAAAHKING AAWWKK rausbringen
+
+09/12/2026
+Joa, lass mich mal kurz meine commits checken, hab Demenz... ALSO, UFBASSE! Ich habe bei /lang nen Schutz eingebaut, es gibt DNS Fehler aus, wenn ich ne non-existente Sprache einlogge wie /lang Spezi (NORSCH!). Ich bin von searchList mit awk zu ohne awk umgestiegen. Es war alles super, bis ich nen bug entdeckte, so Escape-Codes als string in die Liste gedruckt werden, wenn ich up oder down halte. Es war ein Problem mit dem compilen durch JQ!!!!!! (fick jq!), wodurch sich im read ganz viele escape codes bufferten. Ich habe deswegen jq außerhalb der while schleife platziert und alles lief butterweich! Ich habe eine todo-Liste gemacht mit ganz vielen Dingen, die ich mal machen kann, um Custoom Cliente auf neue höhen zu bringen. Ich habe eine README.md geschrieben, nicht die beste, aber nützlich. Hab mir auch sofort nen chinesischen Bot eingefangen XD. Als letztes habe ich dann ein Snippet bei searchCheck eingebaut, das mich über den Text mit einem Satz aufklärt.
+
+KI-Use:
+mal wieder musste mir gemini helfen, aber jetzt mal im ernst: Ich hätte das auch allein hingekriegt. Gemini ist sowieso dumm und kann nichts, aber für so Syntax und Parameter ist es cool. Hoffe, das ist erlaubt, aber glaube schon, weil KI kann gut sein, wenn sie in den richtigen Händen liegt...
+
+ToDos:
+Leider wurde dieser Absatz durch Issues auf GitHub und ToDos.md ersetzt, aber ist nicht schlimm, abschied ist auch ein Teil vom Leben... Trauere ich grad im ernst über eine Scheiß Überschrift? XD.

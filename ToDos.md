@@ -1,4 +1,3 @@
-README.md machen
 Tabellen in getWikiPage anzeigen lassen
 Links in getWikiPage nutzbar machen
 Kurzbeschreibung bei searchCheck
@@ -11,5 +10,7 @@ strg c für clear
 responsive machen (soft umschläge, tabulierung)
 eigene themes / farben / symbole
     auch Barrierefreiheit einbauen
-    Sprachausgabe!?
-    
+    Sprachausgabe?!?
+Textbearbeitung 
+Bilderanzeige per Link
+

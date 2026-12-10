@@ -35,7 +35,6 @@ searchList(){
     |jq -r '.query.search[].title'
     )
 
-    echo -e "${titles[@]}"
     echo -e "\033[?25l"
     echo -e "About what title would you like to know more?\nPress Enter to select\n"
     while true; do
