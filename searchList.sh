@@ -56,6 +56,7 @@ searchList(){
             if [[ "$input" == $'\e[B' && "$selectedRow" != $((renderedRows)) ]]; then
                 selectedRow=$((selectedRow + 1))
             fi
+            menu 
         if [[ "$input" == "" ]]; then
             #output
             # shellcheck disable=SC2034
