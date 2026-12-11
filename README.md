@@ -2,16 +2,15 @@
 # Wiki Client
 
 Please note that this README.md is in current development and thereby not finished.
-intro picture
-Banners
-
-Description
-video
-more pictures
 
 ## Table of Contents
 
-- [This is a link](#Install)
+- [Install Custoom Cliente](#Install)
+    - [jq libraries](#jq)
+- [Usage](#Usage)
+- [Contribution](#contributing)
+- [contact](#contact)
+- [LICENSE](#license)
 
 ## Install
 You need to have a bash environment and [jq](#jq) ready for use
@@ -36,6 +35,7 @@ Custoom Cliente has commands, but they're being swapped with a menu right now. T
 - /lang "language": Change the language
 - /random: Get a random wikipedia page
 
+In a few updates, there will be added a full functional menu, usable with e. The developer mode will be still available, cause Custoom Cliente will get soo much customization, I promise, more than KDE Plasma
 
 ## Contributing
 I personally want to work on this project myself, cause it's my first time with bash and I want to prove myself. But you can help me with finding bugs in Custoom Cliente.
