@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 
 searchCheck(){
-    clear
     # shellcheck disable=SC2154
     echo -e "You tried to visit \"$title\":\n"
     # shellcheck disable=SC2154

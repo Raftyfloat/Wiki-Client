@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+selectionToggle(){
+    while true; do
+        section="1"
+        # shellcheck disable=SC2154
+        while [[ "$section" -le "$renderedRows" ]]; do
+            if [[ "$section" == "$selectedRow" ]]; then
+                echo -e " > \033[1;34m${titles[$((section - 1))]}\033[0m\033[K"
+            else
+                echo -e "   ${titles[$((section - 1))]}"
+            fi
+            section=$((section + 1))
+        done
+        section="1"
+
+        read -r -s -n1 input
+        if [[ "$input" == $'\e' ]]; then 
+            read -r -s -n2 input
+            if [[ "$input" == $'[A' && "$selectedRow" != "1" ]]; then
+                selectedRow=$((selectedRow - 1))
+            fi
+
+            if [[ "$input" == $'[B' && "$selectedRow" != $((renderedRows)) ]]; then
+                selectedRow=$((selectedRow + 1))
+            fi
+        else
+            menu
+            case $? in
+             1) return 1 ;;
+            esac
+        fi
+        if [[ "$input" == "" ]]; then
+            break
+        fi
+        echo -e -n "\033[${renderedRows}A"
+    done
+}
