@@ -89,3 +89,6 @@ mal wieder musste mir gemini helfen, aber jetzt mal im ernst: Ich hätte das auc
 
 ToDos:
 Leider wurde dieser Absatz durch Issues auf GitHub und ToDos.md ersetzt, aber ist nicht schlimm, abschied ist auch ein Teil vom Leben... Trauere ich grad im ernst über eine Scheiß Überschrift? XD.
+
+10/12/2026
+Ich habe eigentlich heute nichts gemacht, es war 29. dresdner Weihnachtszirkus.

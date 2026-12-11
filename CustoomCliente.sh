@@ -18,7 +18,7 @@ source "$(dirname "$0")/menu.sh"
 source "$(dirname "$0")/selectionToggle.sh"
 
 while true; do
-    echo -e "Hi!\nI am Elias Rochel aka. Raftyfloat!\nThank you for using my special program \"Custoom Cliente\"!"
+    echo -e "Hi!\nI am Elias Rochel aka. Raftyfloat!\nThank you for using my special program Custoom Cliente aka. Wiki Client!"
     echo "Just follow the instructions, to get help, just type \"/help\" instead of your search."
 
     while true; do

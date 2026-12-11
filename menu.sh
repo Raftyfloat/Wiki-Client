@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 menu(){
-    local selectedRow="1"
+    selectedRow="1"
     # shellcheck disable=SC2154
     case "$input" in
         e)

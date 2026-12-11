@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 searchList(){
-    local selectedRow="1"
+    selectedRow="1"
     # shellcheck disable=SC2154
     echo -e "You searched about \"$search\":\n"
     # shellcheck disable=SC2154

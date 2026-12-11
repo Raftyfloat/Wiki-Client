@@ -2,7 +2,7 @@
 # Wiki Client
 
 Please note that this README.md is in current development and thereby not finished.
-intro picture / header
+intro picture
 Banners
 
 Description
@@ -28,7 +28,14 @@ You need to have jq installed, it is a modifier like sed or awk, but specificall
 [Install jq](https://jqlang.org/download/)
 
 ## Usage
-How do you use Wiki Client? What are the commands?
+Custoom Cliente has commands, but they're being swapped with a menu right now. The existing commands are:
+
+- /help: Get help with the commands
+- /back: Revert one process
+- /exit: Exit Custoom Cliente
+- /lang "language": Change the language
+- /random: Get a random wikipedia page
+
 
 ## Contributing
 I personally want to work on this project myself, cause it's my first time with bash and I want to prove myself. But you can help me with finding bugs in Custoom Cliente.
@@ -46,4 +53,4 @@ This program is free software: you can redistribute it and/or modify it under th
 
 This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
 
-You should have received a copy of the [GNU General Public License](./LICENSE) along with this program.  If not, see <https://www.gnu.org/licenses/>.
+You should have received a copy of the [GNU General Public License](./LICENSE) along with this program. If not, see <https://www.gnu.org/licenses/>.
