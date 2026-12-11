@@ -45,11 +45,11 @@ You can contact me over elias.rochel@manos-dresden.lernsax.de, if you have any q
 
 ## License
 
-    Wiki Client aka. Custoom Cliente
+Wiki Client aka. Custoom Cliente
 
-    A Client for the wikipedia.org API
+A Client for the wikipedia.org API
 
-    Copyright (C) 2026 Elias Rochel aka. Raftyfloat
+Copyright (C) 2026 Elias Rochel aka. Raftyfloat
 
 This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
 
