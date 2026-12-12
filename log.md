@@ -92,3 +92,9 @@ Leider wurde dieser Absatz durch Issues auf GitHub und ToDos.md ersetzt, aber is
 
 10/12/2026
 Ich habe eigentlich heute nichts gemacht, es war 29. dresdner Weihnachtszirkus.
+
+11/12/2026
+Stille ~ Aber auch mal PAusen müssen sein
+
+12/12/2026
+Morgen, bestimmt!
