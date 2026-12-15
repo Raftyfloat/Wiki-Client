@@ -1,10 +1,7 @@
 #!/usr/bin/env bash
 
 menu(){
-    selectedRow="1"
     # shellcheck disable=SC2154
-    case "$input" in
-        e)
         titles=("Help with Commands" "Revert one Process" "Exit Custoom Cliente" "Change Language" "Get random wikiPage")
         # shellcheck disable=SC2034
         renderedRows=${#titles[@]}
@@ -16,6 +13,7 @@ menu(){
         case $? in
              1) return 1 ;;
         esac
+        # shellcheck disable=SC2154
         case $selectedRow in 
             1)
             clear
@@ -70,6 +68,4 @@ menu(){
             return 0
             ;;
         esac
-    ;;
-    esac
 }

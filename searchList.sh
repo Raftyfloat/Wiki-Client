@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 
 searchList(){
-    selectedRow="1"
     # shellcheck disable=SC2154
     echo -e "You searched about \"$search\":\n"
     # shellcheck disable=SC2154
@@ -43,6 +42,7 @@ searchList(){
              2) return 2 ;;
         esac
             # shellcheck disable=SC2034
+            # shellcheck disable=SC2154
             title=$(echo "$curlResponse" | jq -r --arg row "$selectedRow" '.query.search[($row | tonumber-1)].title')
             echo -e "\033[?25h"
 }

@@ -43,11 +43,14 @@ while true; do
             searchCheck
             case $? in
                 1) break ;;
-                2) continue ;;
             esac
             while true; do
                 echo "Is that the article you want to visit?"
                 askYesNo
+                case $? in
+                    1) break ;;
+                    2) continue ;;
+                esac
 
                 if [[ "$input" == "Y" ]]; then
                     getWikiPage
@@ -57,6 +60,10 @@ while true; do
                     clear
                     echo "Do you want to search after another thing?"
                     askYesNo
+                    case $? in
+                        1) break ;;
+                        2) continue ;;
+                    esac
 
                     if [[ "$input" == "Y" ]]; then
                         clear

@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 selectionToggle(){
+    selectedRow="1"
     while true; do
         section="1"
         # shellcheck disable=SC2154
@@ -23,7 +24,7 @@ selectionToggle(){
             if [[ "$input" == $'[B' && "$selectedRow" != $((renderedRows)) ]]; then
                 selectedRow=$((selectedRow + 1))
             fi
-        else
+        elif [[ "$input" == "e" ]]; then
             menu
             case $? in
              1) return 1 ;;
