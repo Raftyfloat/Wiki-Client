@@ -27,6 +27,7 @@ selectionToggle(){
             menu
             case $? in
              1) return 1 ;;
+             2) return 2 ;;
             esac
         fi
         if [[ "$input" == "" ]]; then

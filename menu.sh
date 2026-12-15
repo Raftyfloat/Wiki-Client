@@ -5,21 +5,71 @@ menu(){
     # shellcheck disable=SC2154
     case "$input" in
         e)
-        titles=("option 1" "option 2" "option 3")
+        titles=("Help with Commands" "Revert one Process" "Exit Custoom Cliente" "Change Language" "Get random wikiPage")
         # shellcheck disable=SC2034
         renderedRows=${#titles[@]}
 
     echo -e "\033[?25l"
-    echo -e "Welcome to execute shell!\nThis thing is UMBREAKABLE and very user friendly, instructions are on my README.md!\n"
+    echo -e "Welcome to execute shell!\nThis thing is UNBREAKABLE and very user friendly, instructions are on my README.md!\n"
     echo -e "What do you want to do?\nPress Enter to select\n"
     selectionToggle
         case $? in
              1) return 1 ;;
         esac
-            title=${titles[$((selectedRow-1))]}
-            echo "Your selected command is ${title}. Support for that command will come soon!"
-            echo -e "\033[?25h"
+        case $selectedRow in 
+            1)
+            clear
+            echo -e "Welcome at the /help HQ! Here are some useful commands:\n\033[1;34m/help:\033[0m Get help with the commands.\n\033[1;34m/back:\033[0m Revert one process.\n\033[1;34m/exit:\033[0m Exit Custoom Cliente.\n\033[1;34m/lang \"language\":\033[0m Change the language.\n\033[1;34m/random:\033[0m Get a random wikipedia page.\n\nPress enter to continue"
+            # shellcheck disable=SC2034
+            read -r dummy
+            return 2
+            ;;
+            2) 
+            echo "Reverting one process..."
+            clear
             return 1
+            ;;
+            3) 
+            echo "Exiting..."
+            exit 0
+            ;;
+            4) 
+            clear
+            lang="${input#/lang }"
+            # shellcheck disable=SC2034
+            curlResponse=$(curl -f -s -G "https://${lang}.wikipedia.org/w/api.php" \
+                --data-urlencode "action=query" \
+                --data-urlencode "titles=$title" \
+                --data-urlencode "format=json" \
+                --data-urlencode "prop=extracts" \
+                --data-urlencode "explaintext=1" \
+                --data-urlencode "formatversion=2" \
+                --max-time 3 )
+            checkCurlErrors $?
+            case $? in
+                1) return 2 ;;
+            esac
+            echo -e "Language set to: $lang.\nPress Enter to continue"
+            # shellcheck disable=SC2034
+            read -r dummy
+            return 2
+            ;;
+            5)
+            # shellcheck disable=SC2034
+            title=$(curl -s -G "https://${lang}.wikipedia.org/w/api.php" \
+                --data-urlencode "action=query" \
+                --data-urlencode "format=json" \
+                --data-urlencode "list=random" \
+                --data-urlencode "rnnamespace=0" \
+            | jq -r '.query.random[0].title')
+            getWikiPage
+            clear
+            return 2
+            ;;
+            *)
+            return 0
+            ;;
+        esac
     ;;
     esac
 }

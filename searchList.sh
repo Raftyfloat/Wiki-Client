@@ -40,6 +40,7 @@ searchList(){
     selectionToggle
         case $? in
              1) return 1 ;;
+             2) return 2 ;;
         esac
             # shellcheck disable=SC2034
             title=$(echo "$curlResponse" | jq -r --arg row "$selectedRow" '.query.search[($row | tonumber-1)].title')

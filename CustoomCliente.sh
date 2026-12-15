@@ -37,11 +37,13 @@ while true; do
         while true; do
             searchList
             case $? in
-                1) break
+                1) break ;;
+                2) continue ;;
             esac
             searchCheck
             case $? in
-                1) break
+                1) break ;;
+                2) continue ;;
             esac
             while true; do
                 echo "Is that the article you want to visit?"
