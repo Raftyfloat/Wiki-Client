@@ -2,7 +2,7 @@
 
 menu(){
     # shellcheck disable=SC2154
-        titles=("Help with Commands" "Revert one Process" "Exit Custoom Cliente" "Change Language" "Get random wikiPage")
+        titles=("Help with Commands" "Revert one Process" "Exit Custoom Cliente" "Change Language" "Get random wikiPage" "Your History")
         # shellcheck disable=SC2034
         renderedRows=${#titles[@]}
     echo -e "Welcome to execute shell!\nThis thing is UNBREAKABLE and very user friendly, instructions are on my README.md!\n"
@@ -10,6 +10,8 @@ menu(){
     selectionToggle
         case $? in
              1) return 1 ;;
+             2) return 2 ;;
+             3) return 3 ;;
         esac
         # shellcheck disable=SC2154
         case $selectedRow in 
@@ -39,6 +41,7 @@ menu(){
             case $? in
                 1) return 1 ;;
                 2) return 2 ;; 
+                3) return 3 ;;
             esac
             case $selectedRow in
                 1) lang="de" ;;
@@ -75,6 +78,14 @@ menu(){
             getWikiPage
             clear
             return 2
+            ;;
+            6)
+            history
+            case $? in 
+            1) return 1 ;;
+            2) return 2 ;;
+            3) return 3 ;;
+            esac
             ;;
             *)
             return 0

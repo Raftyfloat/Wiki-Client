@@ -1,11 +1,5 @@
 #!/usr/bin/env bash
 
-# shellcheck source=handleCommands.sh
-# shellcheck source=config.sh
-# shellcheck source=getWikiPage.sh
-# shellcheck source=searchList.sh
-# shellcheck source=searchCheck.sh
-
 # shellcheck disable=SC1091
 source "$(dirname "$0")/variables.sh"
 source "$(dirname "$0")/handleCommands.sh"
@@ -16,6 +10,7 @@ source "$(dirname "$0")/askYesNo.sh"
 source "$(dirname "$0")/checkCurlErrors.sh"
 source "$(dirname "$0")/menu.sh"
 source "$(dirname "$0")/selectionToggle.sh"
+source "$(dirname "$0")/history.sh"
 
 while true; do
     echo -e "Hi!\nI am Elias Rochel aka. Raftyfloat!\nThank you for using my special program Custoom Cliente aka. Wiki Client!"
@@ -33,12 +28,14 @@ while true; do
         # shellcheck disable=SC2154
         # shellcheck disable=SC2034
         search=$input
+        echo "${search}" >> history.txt
 
         while true; do
             searchList
             case $? in
                 1) break ;;
                 2) continue ;;
+                3) break ;;
             esac
             while true; do
             searchCheck
@@ -50,12 +47,13 @@ while true; do
                 case $? in
                     1) break ;;
                     2) continue ;;
+                    3) break 2 ;;
                 esac
 
                 if [[ "$input" == "Y" ]]; then
                     getWikiPage
                     case $? in
-                        1) break 2
+                        1) break 2 ;;
                     esac
                     clear
                     echo "Do you want to search after another thing?"
@@ -63,6 +61,7 @@ while true; do
                     case $? in
                         1) break ;;
                         2) continue ;;
+                        3) break 2 ;;
                     esac
 
                     if [[ "$input" == "Y" ]]; then

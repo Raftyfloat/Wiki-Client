@@ -30,7 +30,12 @@ selectionToggle(){
             case $? in
              1) return 1 ;;
              2) return 2 ;;
+             3) return 3 ;;
             esac
+        elif [[ "$input" == "h" ]]; then
+            return 3
+        elif [[ "$input" == "q" ]]; then
+            return 1
         fi
         if [[ "$input" == "" ]]; then
             echo -e "\033[?25h"
