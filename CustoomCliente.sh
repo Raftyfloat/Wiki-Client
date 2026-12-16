@@ -40,11 +40,11 @@ while true; do
                 1) break ;;
                 2) continue ;;
             esac
+            while true; do
             searchCheck
             case $? in
                 1) break ;;
             esac
-            while true; do
                 echo "Is that the article you want to visit?"
                 askYesNo
                 case $? in
