@@ -94,7 +94,22 @@ Leider wurde dieser Absatz durch Issues auf GitHub und ToDos.md ersetzt, aber is
 Ich habe eigentlich heute nichts gemacht, es war 29. dresdner Weihnachtszirkus.
 
 11/12/2026
-Stille ~ Aber auch mal PAusen müssen sein
+Stille ~ Aber auch mal Pausen müssen sein
 
 12/12/2026
 Morgen, bestimmt!
+
+13/12/2026
+Ähhm, nö XD
+
+14/12/2026
+Mir gings einfach nur wortwörtlich Scheiße, aber jetzt bin ich da, alles ist eingerichtet und funktioniert
+
+15/12/2026
+Ich habe heute das menü endlich eingebaut, es geht auch. Ich habe dann aber nen case rausgestrichen und ab da hat sich dauerhaft menü geöffnet und dadurch dauerhaft selectionToggle gestartet, das immer selectedRow auf 1 gesetzt hat, was zu immer zur 1. Reihe als ausgewählte Antwort führte. Ich hab einfach ne if bei selectionToggle eingebaut. 
+
+KI-Use:
+keine :DDDDDD Literally, keine!
+
+ToDos:
+Miau miau miau miau... (trauriges Katzenlied) RIP in ehren. ToDos Tab ~ 01/12/2026 - 09/12/2026
