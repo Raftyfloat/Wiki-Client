@@ -34,7 +34,6 @@ searchList(){
     |jq -r '.query.search[].title'
     )
 
-    echo -e "\033[?25l"
     echo -e "About what title would you like to know more?\nPress Enter to select\n"
     selectionToggle
         case $? in
@@ -44,5 +43,4 @@ searchList(){
             # shellcheck disable=SC2034
             # shellcheck disable=SC2154
             title=$(echo "$curlResponse" | jq -r --arg row "$selectedRow" '.query.search[($row | tonumber-1)].title')
-            echo -e "\033[?25h"
 }

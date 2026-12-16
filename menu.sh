@@ -5,8 +5,6 @@ menu(){
         titles=("Help with Commands" "Revert one Process" "Exit Custoom Cliente" "Change Language" "Get random wikiPage")
         # shellcheck disable=SC2034
         renderedRows=${#titles[@]}
-
-    echo -e "\033[?25l"
     echo -e "Welcome to execute shell!\nThis thing is UNBREAKABLE and very user friendly, instructions are on my README.md!\n"
     echo -e "What do you want to do?\nPress Enter to select\n"
     selectionToggle
@@ -33,7 +31,21 @@ menu(){
             ;;
             4) 
             clear
-            lang="${input#/lang }"
+            echo -e "Please select your language:\n"
+            titles=("German" "English" "Spanish" "French")
+            # shellcheck disable=SC2034
+            renderedRows="4"
+            selectionToggle
+            case $? in
+                1) return 1 ;;
+                2) return 2 ;; 
+            esac
+            case $selectedRow in
+                1) lang="de" ;;
+                2) lang="en" ;;
+                3) lang="es" ;;
+                4) lang="fr" ;;
+            esac
             # shellcheck disable=SC2034
             curlResponse=$(curl -f -s -G "https://${lang}.wikipedia.org/w/api.php" \
                 --data-urlencode "action=query" \

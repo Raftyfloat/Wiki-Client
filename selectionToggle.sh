@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 selectionToggle(){
+    echo -e "\033[?25l"
     selectedRow="1"
     while true; do
         section="1"
@@ -32,6 +33,7 @@ selectionToggle(){
             esac
         fi
         if [[ "$input" == "" ]]; then
+            echo -e "\033[?25h"
             break
         fi
         echo -e -n "\033[${renderedRows}A"
