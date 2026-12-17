@@ -2,6 +2,7 @@
 
 menu(){
     # shellcheck disable=SC2154
+    while true; do
         titles=("Help with Commands" "Revert one Process" "Exit Custoom Cliente" "Change Language" "Get random wikiPage" "Your History")
         # shellcheck disable=SC2034
         renderedRows=${#titles[@]}
@@ -12,6 +13,7 @@ menu(){
              1) return 1 ;;
              2) return 2 ;;
              3) return 3 ;;
+             100) return 2 ;;
         esac
         # shellcheck disable=SC2154
         case $selectedRow in 
@@ -31,7 +33,7 @@ menu(){
             echo "Exiting..."
             exit 0
             ;;
-            4) 
+            4)
             clear
             echo -e "Please select your language:\n"
             titles=("German" "English" "Spanish" "French")
@@ -42,6 +44,7 @@ menu(){
                 1) return 1 ;;
                 2) return 2 ;; 
                 3) return 3 ;;
+                100) continue ;;
             esac
             case $selectedRow in
                 1) lang="de" ;;
@@ -91,4 +94,5 @@ menu(){
             return 0
             ;;
         esac
+        done
 }

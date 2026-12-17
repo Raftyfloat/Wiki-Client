@@ -3,6 +3,12 @@
 handleCommands(){
      
     read -r input
+    case "$input" in
+    "")
+            echo "You can't just search after nothing! Try again:"
+            return 2
+            ;;
+    esac
     if [[ "$input" == /* ]]; then
         case "$input" in 
 

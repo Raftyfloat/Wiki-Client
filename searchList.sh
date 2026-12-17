@@ -40,6 +40,7 @@ searchList(){
              1) return 1 ;;
              2) return 2 ;;
              3) return 3 ;;
+             100) return 1 ;;
         esac
             # shellcheck disable=SC2034
             # shellcheck disable=SC2154
