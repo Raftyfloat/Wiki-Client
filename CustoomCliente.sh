@@ -26,10 +26,9 @@ while true; do
             continue ;;
             2) continue ;;
         esac
-        # shellcheck disable=SC2154
         # shellcheck disable=SC2034
+        # shellcheck disable=SC2154
         search=$input
-        echo "${search}" >> history.txt
 
         while true; do
             searchList
@@ -52,6 +51,8 @@ while true; do
                 esac
 
                 if [[ "$input" == "Y" ]]; then
+                    # shellcheck disable=SC2154
+                    echo "${title}" >> history.txt
                     getWikiPage
                     case $? in
                         1) break 2 ;;

@@ -36,6 +36,8 @@ selectionToggle(){
             return 3
         elif [[ "$input" == "q" ]]; then
             return 100
+        elif [[ "$input" == "i" ]]; then
+            return 101
         fi
         if [[ "$input" == "" ]]; then
             echo -e "\033[?25h"

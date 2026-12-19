@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 
 menu(){
+    echo -e "Welcome to execute shell!\nThis thing is UNBREAKABLE and very user friendly, instructions are on my README.md!\n"
+    while true; do
     # shellcheck disable=SC2154
         titles=("Help with Commands" "Revert one Process" "Exit Custoom Cliente" "Change Language" "Get random wikiPage" "Your History" "Go to Home" "Your Bookmarks" "Bookmark last visited WikiPage")
         # shellcheck disable=SC2034
         renderedRows=${#titles[@]}
-    echo -e "Welcome to execute shell!\nThis thing is UNBREAKABLE and very user friendly, instructions are on my README.md!\n"
-    while true; do
     echo -e "What do you want to do?\nPress Enter to select\n"
     selectionToggle
         case $? in
