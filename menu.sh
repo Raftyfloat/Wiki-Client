@@ -2,11 +2,11 @@
 
 menu(){
     # shellcheck disable=SC2154
-    while true; do
-        titles=("Help with Commands" "Revert one Process" "Exit Custoom Cliente" "Change Language" "Get random wikiPage" "Your History")
+        titles=("Help with Commands" "Revert one Process" "Exit Custoom Cliente" "Change Language" "Get random wikiPage" "Your History" "Go to Home" "Your Bookmarks" "Bookmark last visited WikiPage")
         # shellcheck disable=SC2034
         renderedRows=${#titles[@]}
     echo -e "Welcome to execute shell!\nThis thing is UNBREAKABLE and very user friendly, instructions are on my README.md!\n"
+    while true; do
     echo -e "What do you want to do?\nPress Enter to select\n"
     selectionToggle
         case $? in
@@ -88,7 +88,28 @@ menu(){
             1) return 1 ;;
             2) return 2 ;;
             3) return 3 ;;
+            100) continue ;;
             esac
+            ;;
+            7)
+            return 3
+            ;;
+            8)
+            bookmarks
+            case $? in 
+            1) return 1 ;;
+            2) return 2 ;;
+            3) return 3 ;;
+            100) continue ;;
+            esac
+            ;;
+            9)
+            if [[ $title != "ERROR at title" ]]; then
+            echo "${title}" >> bookmarks.txt
+            echo -e "Saved WikiPage \"${title}\" in your bookmarks."
+            else
+            echo "You did NOT visit any WikiPages in that session. Yeah, I see you, little pentester!"
+            fi
             ;;
             *)
             return 0

@@ -11,10 +11,11 @@ source "$(dirname "$0")/checkCurlErrors.sh"
 source "$(dirname "$0")/menu.sh"
 source "$(dirname "$0")/selectionToggle.sh"
 source "$(dirname "$0")/history.sh"
+source "$(dirname "$0")/bookmarks.sh"
 
 while true; do
     echo -e "Hi!\nI am Elias Rochel aka. Raftyfloat!\nThank you for using my special program Custoom Cliente aka. Wiki Client!"
-    echo "Just follow the instructions, to get help, just type \"/help\" instead of your search."
+    echo "Just follow the instructions, to get to the menu, just type \"/e\" instead of your search. In selection menus just type e, it will open instantly."
 
     while true; do
         echo "What do you want to search?"
