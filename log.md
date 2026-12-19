@@ -113,3 +113,9 @@ keine :DDDDDD Literally, keine!
 
 ToDos:
 Miau miau miau miau... (trauriges Katzenlied) RIP in ehren. ToDos Tab ~ 01/12/2026 - 09/12/2026
+
+20/12/2026
+HOLY MOLY HAB ICH VIEL GESCHWÄNZT! Also  wirklich viel! Soviel potential, und es geht alles den Bach herunter. Muss noch für Mathe LK lernen, Geschichte Projekt mal anfangen und dringend mich um mein Praktikum bei SAP kümmern. Achso und Chemie, Englisch und Französisch abgeben. FAAAH. Jedenfalls habe ich jetzt Lesezeichen und search history und sie ist auch bearbeitbar! Nachti! XD
+
+KI-Use:
+Hab nach parametern sroffset und srlimit gefragt, das wars. Ich werde immer autonomer, gefällt mir!
