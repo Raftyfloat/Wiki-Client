@@ -29,7 +29,8 @@ while true; do
         # shellcheck disable=SC2034
         # shellcheck disable=SC2154
         search=$input
-
+        # shellcheck disable=SC2034
+        searchOffset="0"
         while true; do
             searchList
             case $? in

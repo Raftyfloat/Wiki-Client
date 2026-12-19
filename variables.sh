@@ -12,3 +12,4 @@ getSnippet="ERROR at getSnippet"
 section="ERROR at section"
 lang="en"
 titles=("ERROR at titles" "ERROR at titles" "ERROR at titles")
+searchOffset="ERROR at searchOffset"

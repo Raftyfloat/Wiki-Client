@@ -25,6 +25,16 @@ selectionToggle(){
             if [[ "$input" == $'[B' && "$selectedRow" != $((renderedRows)) ]]; then
                 selectedRow=$((selectedRow + 1))
             fi
+
+            if [[ "$input" == $'[C' && "$searchOffset" != 100 ]]; then #100 austauschen gegen actually den letzten wert, der existiert - 15 (also die anzeige) oder so, mein gehirn ist grad matsch yk yk
+                searchOffset=$((searchOffset + 15))
+                return 2
+            fi
+
+            if [[ "$input" == $'[D' && "$searchOffset" != 0 ]]; then
+                searchOffset=$((searchOffset - 15))
+                return 2
+            fi
         elif [[ "$input" == "e" ]]; then
             menu
             case $? in

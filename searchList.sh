@@ -10,6 +10,8 @@ searchList(){
         --data-urlencode "list=search" \
         --data-urlencode "srsearch=$search" \
         --data-urlencode "format=json" \
+        --data-urlencode "sroffset=$searchOffset" \
+        --data-urlencode "srlimit=15" \
         --max-time 3 )
     checkCurlErrors $?
         case $? in
