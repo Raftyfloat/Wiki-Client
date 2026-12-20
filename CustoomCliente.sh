@@ -14,6 +14,7 @@ source "$(dirname "$0")/history.sh"
 source "$(dirname "$0")/bookmarks.sh"
 
 while true; do
+    clear
     echo -e "Hi!\nI am Elias Rochel aka. Raftyfloat!\nThank you for using my special program Custoom Cliente aka. Wiki Client!"
     echo "Just follow the instructions, to get to the menu, just type \"/e\" instead of your search. In selection menus just type e, it will open instantly."
 
@@ -22,6 +23,7 @@ while true; do
         handleCommands
         case $? in
             1) 
+            clear
             echo "You dumbass, what do you want? To escape the Matrix? I'm just gonna start again..."
             continue ;;
             2) continue ;;
@@ -79,6 +81,7 @@ while true; do
                     fi
     
                 elif [[ "$input" == "n" ]]; then
+                    clear
                     echo "Okay, redirecting to title overview..."
                     break
 

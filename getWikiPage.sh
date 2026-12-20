@@ -2,6 +2,7 @@
 
 getWikiPage(){
  {
+    clear
     # shellcheck disable=SC2154
     curlResponse=$(curl -f -s -G "https://${lang}.wikipedia.org/w/api.php" \
         --data-urlencode "action=query" \

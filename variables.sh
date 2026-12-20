@@ -13,3 +13,6 @@ section="ERROR at section"
 lang="en"
 titles=("ERROR at titles" "ERROR at titles" "ERROR at titles")
 searchOffset="ERROR at searchOffset"
+
+#Customizable variables
+searchLimit="15"

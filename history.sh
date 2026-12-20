@@ -2,7 +2,8 @@
 
 history(){
     while true; do
-    echo -e "Your History:\n"
+    clear
+    echo "Your History:"
     if [[ ! -s history.txt ]]; then
         touch history.txt
     fi
@@ -23,6 +24,7 @@ history(){
         100) return 100 ;;
         101) 
             while true; do
+            clear
             echo "What would you want to delete?"
             readarray -t titles < <(cat history.txt)
             # shellcheck disable=SC2034

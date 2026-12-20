@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 
 searchList(){
+    clear
     # shellcheck disable=SC2154
     echo -e "You searched about \"$search\":\n"
     # shellcheck disable=SC2154
@@ -11,7 +12,7 @@ searchList(){
         --data-urlencode "srsearch=$search" \
         --data-urlencode "format=json" \
         --data-urlencode "sroffset=$searchOffset" \
-        --data-urlencode "srlimit=15" \
+        --data-urlencode "srlimit=$searchLimit" \
         --max-time 3 )
     checkCurlErrors $?
         case $? in
@@ -22,7 +23,8 @@ searchList(){
     | length == 0' > /dev/null
     case $? in 
         0) 
-        echo -e "You!\nYeah, you! You got it.\nWikipedia doesn't know the answer to your search. It is... bluffed!\nI advise you to work in the cybersecurity branche.\nNevermind, just search after another thing. Or change your language with /lang.\nBoth works."
+        clear
+        echo -e "You!\nYeah, you! You got it.\nWikipedia doesn't know the answer to your search. It is... bluffed!\nI advise you to work in the cybersecurity branche.\nNevermind, just search after another thing. Or change your language at /e.\nBoth works."
         return 1
     esac
 
@@ -35,7 +37,6 @@ searchList(){
     echo "$curlResponse" \
     |jq -r '.query.search[].title'
     )
-
     echo -e "About what title would you like to know more?\nPress Enter to select\n"
     selectionToggle
         case $? in

@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 
 menu(){
+    clear
     echo -e "Welcome to execute shell!\nThis thing is UNBREAKABLE and very user friendly, instructions are on my README.md!\n"
     while true; do
+    clear
     # shellcheck disable=SC2154
         titles=("Help with Commands" "Revert one Process" "Exit Custoom Cliente" "Change Language" "Get random wikiPage" "Your History" "Go to Home" "Your Bookmarks" "Bookmark last visited WikiPage")
         # shellcheck disable=SC2034
@@ -38,12 +40,11 @@ menu(){
             return 2
             ;;
             2) 
-            echo "Reverting one process..."
             clear
+            echo "Reverting one process..."
             return 1
             ;;
             3) 
-            echo "Exiting..."
             exit 0
             ;;
             4)
@@ -92,10 +93,10 @@ menu(){
                 --data-urlencode "rnnamespace=0" \
             | jq -r '.query.random[0].title')
             getWikiPage
-            clear
             return 2
             ;;
             6)
+            clear
             history
             case $? in 
             1) return 1 ;;
@@ -108,6 +109,7 @@ menu(){
             return 3
             ;;
             8)
+            clear
             bookmarks
             case $? in 
             1) return 1 ;;
@@ -117,6 +119,7 @@ menu(){
             esac
             ;;
             9)
+            clear
             if [[ $title != "ERROR at title" ]]; then
             echo "${title}" >> bookmarks.txt
             echo -e "Saved WikiPage \"${title}\" in your bookmarks."

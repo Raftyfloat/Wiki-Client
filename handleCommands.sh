@@ -13,7 +13,6 @@ handleCommands(){
         case "$input" in 
 
             "/help")
-            clear
             echo -e "Welcome at the help HQ!\n\n\
             Slash commands:\n\
             \033[1;34m/help:\033[0m Get help with the commands.\n\
@@ -35,7 +34,6 @@ handleCommands(){
 
             "/back")
             echo "Reverting one process..."
-            clear
             return 1
             ;;
 
@@ -45,7 +43,6 @@ handleCommands(){
             ;;
 
             "/lang"*)
-            clear
             lang="${input#/lang }"
             # shellcheck disable=SC2034
             curlResponse=$(curl -f -s -G "https://${lang}.wikipedia.org/w/api.php" \
@@ -75,7 +72,6 @@ handleCommands(){
                 --data-urlencode "rnnamespace=0" \
             | jq -r '.query.random[0].title')
             getWikiPage
-            clear
             return 2
             ;;
             "/e")
